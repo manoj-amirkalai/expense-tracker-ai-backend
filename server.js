@@ -7,14 +7,15 @@ const expenseRoutes = require("./routes/expenses");
 
 const app = express();
 
-// Middleware
+// Middleware if only specifix link can able to access
 app.use(
   cors({
     origin:
-      process.env.FRONTEND_URL || "https://money-management-hub.onrender.com/",
+      process.env.FRONTEND_URL || "https://money-management-hub.onrender.com",
     credentials: true,
   }),
 );
+
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
